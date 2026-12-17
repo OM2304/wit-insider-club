@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
+
+const RATINGS = [1, 2, 3, 4, 5];
 
 export default function ReviewForm() {
   const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [rating, setRating] = useState(5);
+  const [hovered, setHovered] = useState(0);
+  const ratingLabelId = useId();
+  const starRefs = useRef([]);
+
   async function submit(event) {
     event.preventDefault();
     if (sending) return;
@@ -19,6 +26,8 @@ export default function ReviewForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not save your review.");
       form.reset();
+      setRating(5);
+      setHovered(0);
       setFeedback("Review received. The club will read it before it appears here.");
     } catch (error) {
       setFeedback(error instanceof TypeError ? "Could not reach the club. Try again." : error.message);
@@ -26,6 +35,19 @@ export default function ReviewForm() {
       setSending(false);
     }
   }
+
+  function handleRatingKeyDown(event, index) {
+    let nextIndex = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowUp") nextIndex = (index + 1) % RATINGS.length;
+    if (event.key === "ArrowLeft" || event.key === "ArrowDown") nextIndex = (index - 1 + RATINGS.length) % RATINGS.length;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setRating(RATINGS[nextIndex]);
+    starRefs.current[nextIndex]?.focus();
+  }
+
+  const activeLevel = hovered || rating;
+
   return (
     <form className="review-form panel-form" onSubmit={submit}>
       <h3>Submit a Review</h3>
@@ -35,7 +57,39 @@ export default function ReviewForm() {
           <label>Department<input name="department" required maxLength={120} /></label>
         </div>
         <label>Your review<textarea name="message" rows={4} maxLength={1800} required /></label>
-        <label>Rating<select name="rating" defaultValue="5">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} / 5</option>)}</select></label>
+        <div className="rating-field">
+          <span id={ratingLabelId} className="rating-label">Rating</span>
+          <input type="hidden" name="rating" value={rating} />
+          <div
+            className="rating-picker"
+            role="radiogroup"
+            aria-labelledby={ratingLabelId}
+            onMouseLeave={() => setHovered(0)}
+          >
+            {RATINGS.map((n, index) => {
+              const selected = rating === n;
+              const filled = n <= activeLevel;
+              return (
+                <button
+                  key={n}
+                  ref={(el) => { starRefs.current[index] = el; }}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  aria-label={`${n} out of 5 stars`}
+                  tabIndex={selected ? 0 : -1}
+                  className={`rating-star${filled ? " is-filled" : ""}`}
+                  onMouseEnter={() => setHovered(n)}
+                  onClick={() => setRating(n)}
+                  onKeyDown={(event) => handleRatingKeyDown(event, index)}
+                >
+                  <span aria-hidden="true">{filled ? "★" : "☆"}</span>
+                </button>
+              );
+            })}
+            <span className="rating-value" aria-hidden="true">{rating} / 5</span>
+          </div>
+        </div>
         <button className="paper-action" type="submit">{sending ? "Submitting…" : "Submit review"}</button>
       </fieldset>
       <p className="form-status" aria-live="polite">{feedback}</p>

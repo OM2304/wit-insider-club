@@ -1,10 +1,13 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { connection } from "next/server";
+import SiteHeader from "../components/SiteHeader";
 import Hero from "../components/Hero";
 import Intro from "../components/Intro";
 import WorkGallery from "../components/WorkGallery";
 import EventStories from "../components/EventStories";
 import ClubCommunity from "../components/ClubCommunity";
+import SiteFooter from "../components/SiteFooter";
 import { homeContent } from "../lib/db";
 
 async function ClubSections() {
@@ -13,7 +16,7 @@ async function ClubSections() {
   try {
     data = await homeContent();
   } catch {
-    return <p className="empty-message" role="status">Club content is temporarily unavailable. <a href="/" className="text-action">Try again</a></p>;
+    return <p className="empty-message" role="status">Club content is temporarily unavailable. <Link href="/" className="text-action">Try again</Link></p>;
   }
   return <>
     <WorkGallery posts={data.posts} />
@@ -24,14 +27,18 @@ async function ClubSections() {
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Intro />
-      <div className="club-library">
-        <Suspense fallback={<p className="empty-message" role="status">Loading the club archive…</p>}>
-          <ClubSections />
-        </Suspense>
-      </div>
-    </main>
+    <>
+      <SiteHeader variant="home" />
+      <main>
+        <Hero />
+        <Intro />
+        <div className="club-library">
+          <Suspense fallback={<p className="empty-message" role="status">Loading the club archive…</p>}>
+            <ClubSections />
+          </Suspense>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -29,7 +29,7 @@ export default function RippleGrid({ surfaceRef, beat }) {
     let height = 0;
     let step = 0;
     let phase = 0;
-    let motionLevel = 0.15;
+    let motionLevel = 0.08;
     let lastFrame = 0;
     let frame = 0;
     let visible = true;
@@ -126,7 +126,7 @@ export default function RippleGrid({ surfaceRef, beat }) {
     function animate(now) {
       const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 0;
       lastFrame = now;
-      motionLevel += ((fullMotion.current ? 1 : 0.15) - motionLevel) * (1 - Math.exp(-dt * 3));
+      motionLevel += ((fullMotion.current ? 1 : 0.08) - motionLevel) * (1 - Math.exp(-dt * 3));
       phase += dt * (0.08 + 0.29 * motionLevel);
       const ease = 1 - Math.exp(-dt * 12);
       pointer.x += (pointer.targetX - pointer.x) * ease;

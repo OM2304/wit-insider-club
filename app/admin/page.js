@@ -17,7 +17,7 @@ export default async function AdminPage() {
   return <main className="club-library admin-page">
     <header className="library-nav">
       <Link href="/">WIT Insider Club</Link>
-      <div className="admin-actions"><Link href="/">View site ↗</Link>
+      <div className="admin-actions"><Link href="/">View site →</Link>
         <form method="post" action="/api/auth/logout"><button className="quiet-button" type="submit">Sign out</button></form>
       </div>
     </header>

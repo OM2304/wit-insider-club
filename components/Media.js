@@ -11,15 +11,22 @@ export function Picture({ src, alt = "", fallback = "WiT" }) {
     : <span className="image-fallback" role={alt ? "img" : undefined} aria-label={alt || undefined}>{fallback}</span>;
 }
 
-export function MediaPlayer({ type, src, title }) {
+export function MediaPlayer({ type, src, title, poster, className = "" }) {
   const url = webUrl(src, true);
   if (!url) return <p>Media is unavailable.</p>;
-  if (type === "image") return <div className="viewer-image"><Picture src={url} alt={title} fallback="Image unavailable" /></div>;
+  if (type === "image") {
+    return (
+      <div className={`viewer-image ${className}`.trim()}>
+        <Picture src={url} alt={title} fallback="Image unavailable" />
+      </div>
+    );
+  }
   if (type === "audio") return <audio className="audio-player" controls preload="metadata" src={url} aria-label={title} />;
   const embed = videoEmbed(url);
+  const posterUrl = poster ? webUrl(poster, true) : "";
   return embed
-    ? <iframe className="video-player" src={embed} title={title} allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-    : <video className="video-player" src={url} controls playsInline preload="metadata" aria-label={title} />;
+    ? <iframe className="video-player aspect-video w-full" src={embed} title={title} allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+    : <video className="video-player aspect-video w-full object-cover" src={url} poster={posterUrl || undefined} controls playsInline preload="metadata" aria-label={title} />;
 }
 
 export function PreviewDialog({ title, children, onClose }) {

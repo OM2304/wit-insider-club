@@ -23,8 +23,8 @@ export default function EventStories({ events }) {
       </ul> : <p className="empty-message">Event recaps will appear here.</p>}
       {story && <PreviewDialog title={story.title} onClose={() => setStory(null)}>
         <p className="viewer-credit">{story.event_date}</p>
-        {story.video_url ? <MediaPlayer type="video" src={story.video_url} title={story.title} />
-          : story.cover_url && <MediaPlayer type="image" src={story.cover_url} title={story.title} />}
+        {story.video_url ? <MediaPlayer type="video" src={story.video_url} title={story.title} poster={story.cover_url} />
+          : story.cover_url && <MediaPlayer type="image" src={story.cover_url} title={story.title} className="event-modal-media" />}
         <p className="story-summary">{story.summary}</p>
         <div className="viewer-prose">{story.blog_content}</div>
       </PreviewDialog>}

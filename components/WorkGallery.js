@@ -37,13 +37,22 @@ export default function WorkGallery({ posts, archive = false, initialQuery = "" 
           <input type="search" placeholder="Search by title or artist" value={query} onChange={(event) => setQuery(event.target.value)} />
         </label>}
       </div>
-      {visible.length ? <ul className="work-grid">
+      {visible.length ? <ul className="work-grid" data-count={!archive && visible.length < 3 ? String(visible.length) : undefined}>
         {visible.map((post) => <li key={post.id}><button type="button" className="work-card" onClick={() => setSelected(post)} aria-label={`Preview ${post.title} by ${post.artist_name}`}>
           <span className="work-cover"><Cover post={post} /><span className="media-kind">{post.media_type}</span></span>
           <span className="work-copy"><span className="work-meta">{post.genre}</span><strong>{post.title}</strong>
             <span className="card-byline">{post.artist_name}<span className="open-work" aria-hidden="true">＋</span></span>
           </span>
         </button></li>)}
+        {!archive && visible.length < 3 && (
+          <li className="work-archive-item" data-span={visible.length === 1 ? "2" : "1"}>
+            <Link href="/archive" className="work-archive-cta">
+              <span className="work-meta">Full Archive</span>
+              <strong>See more in Full Archive <span aria-hidden="true">→</span></strong>
+              <span className="card-byline">Browse all club works</span>
+            </Link>
+          </li>
+        )}
       </ul> : <p className="empty-message" role="status">{posts.length ? "No works match these filters." : "The first works will appear here."}
         {posts.length > 0 && <button className="inline-action" type="button" onClick={() => { setGenre("all"); setQuery(""); }}>Clear filters</button>}
       </p>}
@@ -52,7 +61,7 @@ export default function WorkGallery({ posts, archive = false, initialQuery = "" 
         <p className="viewer-credit">{selected.artist_name} <span> / {selected.genre}</span></p>
         <MediaPlayer type={selected.media_type} src={selected.media_url} title={selected.title} />
         {selected.caption && <p className="viewer-prose">{selected.caption}</p>}
-        <a className="text-action" href={instagramUrl(selected.instagram_url) || CLUB_INSTAGRAM} target="_blank" rel="noreferrer">
+        <a className="text-action" href={instagramUrl(selected.instagram_url) || CLUB_INSTAGRAM} target="_blank" rel="noopener noreferrer">
           View &amp; Comment on Instagram <span aria-hidden="true">↗</span>
         </a>
       </PreviewDialog>}

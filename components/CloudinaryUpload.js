@@ -6,6 +6,19 @@ import { webUrl } from "../lib/media";
 const cloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
+
+function isImageFile(file) {
+  return file.type.startsWith("image/") || /\.(png|jpe?g|webp|gif|avif|svg)$/i.test(file.name);
+}
+
+function isMediaFile(file) {
+  return isImageFile(file)
+    || file.type.startsWith("audio/") || /\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)
+    || file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
+}
+
 function mediaType(file, resource) {
   if (file.type.startsWith("audio/") || /\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)) return "audio";
   if (file.type.startsWith("video/") || resource === "video") return "video";
@@ -24,6 +37,23 @@ export default function CloudinaryUpload({ field, value, onChange, onUploading }
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    if (!cloud || !preset) {
+      setStatus("Cloudinary uploads are not configured. Enter a media URL above.");
+      return;
+    }
+    if (field.accept === "image" && !isImageFile(file)) {
+      setStatus("Choose a valid image file (PNG, JPG, WebP, GIF, or AVIF).");
+      return;
+    }
+    if (field.accept !== "image" && !isMediaFile(file)) {
+      setStatus("Choose a valid image, audio, or video file.");
+      return;
+    }
+    const maxBytes = field.accept === "image" || isImageFile(file) ? MAX_IMAGE_BYTES : MAX_MEDIA_BYTES;
+    if (file.size > maxBytes) {
+      setStatus(`File is too large. Maximum size is ${Math.round(maxBytes / (1024 * 1024))} MB.`);
+      return;
+    }
     const controller = new AbortController();
     active.current?.abort();
     active.current = controller;

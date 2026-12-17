@@ -40,11 +40,50 @@ export default function Hero() {
 
   const finish = useCallback(() => {
     window.clearTimeout(cueTimer.current);
+    try { window.sessionStorage.setItem("wit_intro_seen", "1"); } catch {}
     setCue(REST);
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    const hash = window.location.hash;
+    let seen = false;
+    try {
+      seen = window.sessionStorage.getItem("wit_intro_seen") === "1";
+    } catch {}
+    if (!hash && !seen) return;
+
+    window.clearTimeout(cueTimer.current);
+    cueTimer.current = window.setTimeout(finish, 0);
+
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    if (!id) return;
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(id);
+      if (!target) return false;
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+      return true;
+    };
+
+    if (scrollToTarget()) return;
+
+    const observer = new MutationObserver(() => {
+      if (scrollToTarget()) observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    const fallbackTimer = window.setTimeout(() => observer.disconnect(), 2500);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [finish]);
+
+  useEffect(() => {
+    if (!playing) {
+      try { window.sessionStorage.setItem("wit_intro_seen", "1"); } catch {}
+      return;
+    }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const start = performance.now();
     let index = 0;
@@ -111,7 +150,12 @@ export default function Hero() {
             <a href="#members">Members</a>
             <a href="#reviews">Reviews</a>
           </nav>
-          <a className="handle-link" href="https://www.instagram.com/wit_insider_club/">
+          <a
+            className="handle-link"
+            href="https://www.instagram.com/wit_insider_club/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             @wit_insider_club <span aria-hidden="true" className="out-arrow">↗</span>
           </a>
         </div>

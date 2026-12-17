@@ -21,7 +21,7 @@ export default function Intro() {
           <h2 id="club-heading">WIT Insider <em>Club</em></h2>
           <div className="club-copy">
             <p>There’s a side of WIT you won’t find on an ID card. We’re the students making art, trading verses, and bringing people together after class.</p>
-            <a className="club-social" href="https://www.instagram.com/wit_insider_club/">
+            <a className="club-social" href="https://www.instagram.com/wit_insider_club/" target="_blank" rel="noopener noreferrer">
               @wit_insider_club <span className="out-arrow" aria-hidden="true">↗</span>
             </a>
           </div>

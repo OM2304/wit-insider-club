@@ -6,9 +6,10 @@ import { checkOrigin, errorResponse, readJson } from "../../../../../lib/api";
 import { InputError, readFields } from "../../../../../lib/validation";
 
 async function handle(request, context) {
-  if (!(await isAdmin())) return new Response(null, {
-    status: 303, headers: { Location: "/admin/login", "Cache-Control": "no-store" },
-  });
+  if (!(await isAdmin())) return Response.json(
+    { error: "Unauthorized." },
+    { status: 401, headers: { "Cache-Control": "no-store" } }
+  );
   try {
     const { collection, item = [] } = await context.params;
     if (!Object.hasOwn(collections, collection) || item.length > 1) throw new InputError("Unknown collection or entry.", 404);
