@@ -24,7 +24,10 @@ export const viewport = { themeColor: "#e21616" };
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={display.variable}>
-      <body>{children}</body>
+      <body>
+        <div className="scroll-ink-bar" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   );
 }

@@ -10,7 +10,7 @@ export default function ReviewForm() {
   const [rating, setRating] = useState(5);
   const [hovered, setHovered] = useState(0);
   const ratingLabelId = useId();
-  const starRefs = useRef([]);
+  const markRefs = useRef([]);
 
   async function submit(event) {
     event.preventDefault();
@@ -28,7 +28,7 @@ export default function ReviewForm() {
       form.reset();
       setRating(5);
       setHovered(0);
-      setFeedback("Review received. The club will read it before it appears here.");
+      setFeedback("Review received. The club will read it before it appears on the noticeboard.");
     } catch (error) {
       setFeedback(error instanceof TypeError ? "Could not reach the club. Try again." : error.message);
     } finally {
@@ -43,22 +43,35 @@ export default function ReviewForm() {
     if (nextIndex === null) return;
     event.preventDefault();
     setRating(RATINGS[nextIndex]);
-    starRefs.current[nextIndex]?.focus();
+    markRefs.current[nextIndex]?.focus();
   }
 
   const activeLevel = hovered || rating;
 
   return (
-    <form className="review-form panel-form" onSubmit={submit}>
+    <form className="review-form dropbox-slip panel-form" onSubmit={submit}>
+      <div className="dropbox-head">
+        <span>DROP-BOX SLIP {"//"} PUBLIC WALL</span>
+        <span>MODERATION QUEUE</span>
+      </div>
       <h3>Submit a Review</h3>
       <fieldset disabled={sending}>
         <div className="field-pair">
-          <label>Your name<input name="student_name" required maxLength={100} autoComplete="name" /></label>
-          <label>Department<input name="department" required maxLength={120} /></label>
+          <label>
+            Your name
+            <input name="student_name" required maxLength={100} autoComplete="name" placeholder="Full name" />
+          </label>
+          <label>
+            Department
+            <input name="department" required maxLength={120} placeholder="e.g. CSE / Mech" />
+          </label>
         </div>
-        <label>Your review<textarea name="message" rows={4} maxLength={1800} required /></label>
+        <label>
+          Your note
+          <textarea name="message" rows={4} maxLength={1800} required placeholder="Write what stood out at the last session…" />
+        </label>
         <div className="rating-field">
-          <span id={ratingLabelId} className="rating-label">Rating</span>
+          <span id={ratingLabelId} className="rating-label">Ink tally rating</span>
           <input type="hidden" name="rating" value={rating} />
           <div
             className="rating-picker"
@@ -72,25 +85,25 @@ export default function ReviewForm() {
               return (
                 <button
                   key={n}
-                  ref={(el) => { starRefs.current[index] = el; }}
+                  ref={(el) => { markRefs.current[index] = el; }}
                   type="button"
                   role="radio"
                   aria-checked={selected}
-                  aria-label={`${n} out of 5 stars`}
+                  aria-label={`${n} out of 5`}
                   tabIndex={selected ? 0 : -1}
-                  className={`rating-star${filled ? " is-filled" : ""}`}
+                  className={`rating-block${filled ? " is-filled" : ""}`}
                   onMouseEnter={() => setHovered(n)}
                   onClick={() => setRating(n)}
                   onKeyDown={(event) => handleRatingKeyDown(event, index)}
                 >
-                  <span aria-hidden="true">{filled ? "★" : "☆"}</span>
+                  <span className="rating-stroke" aria-hidden="true">/</span>
                 </button>
               );
             })}
             <span className="rating-value" aria-hidden="true">{rating} / 5</span>
           </div>
         </div>
-        <button className="paper-action" type="submit">{sending ? "Submitting…" : "Submit review"}</button>
+        <button className="dropbox-submit" type="submit">{sending ? "Filing slip…" : "Drop review slip →"}</button>
       </fieldset>
       <p className="form-status" aria-live="polite">{feedback}</p>
     </form>

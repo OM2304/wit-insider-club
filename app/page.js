@@ -16,7 +16,13 @@ async function ClubSections() {
   try {
     data = await homeContent();
   } catch {
-    return <p className="empty-message" role="status">Club content is temporarily unavailable. <Link href="/" className="text-action">Try again</Link></p>;
+    return (
+      <div className="sheet-inner">
+        <p className="empty-message" role="status">
+          Club content is temporarily unavailable. <Link href="/" className="text-action">Try again</Link>
+        </p>
+      </div>
+    );
   }
   return <>
     <WorkGallery posts={data.posts} />
@@ -32,8 +38,8 @@ export default function Home() {
       <main>
         <Hero />
         <Intro />
-        <div className="club-library">
-          <Suspense fallback={<p className="empty-message" role="status">Loading the club archive…</p>}>
+        <div className="club-broadsheet">
+          <Suspense fallback={<div className="sheet-inner"><p className="empty-message" role="status">Loading the club archive…</p></div>}>
             <ClubSections />
           </Suspense>
         </div>
