@@ -1,0 +1,28 @@
+{
+  "name": "wit-insider",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/dm-serif-text": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "jose": "^6.3.1",
+    "next": "16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.5.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.5"
+  }
+}
