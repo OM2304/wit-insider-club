@@ -4,6 +4,7 @@ import SiteHeader from "../../components/SiteHeader";
 import EventStories from "../../components/EventStories";
 import SiteFooter from "../../components/SiteFooter";
 import { listCollection } from "../../lib/db";
+import { sortEventsByDateDesc } from "../../lib/events";
 
 export const metadata = { title: "Events · WIT Insider Club" };
 
@@ -26,7 +27,7 @@ export default async function EventsPage() {
             <p className="subpage-lead">Notes, photos, and short recaps from readings, sketch swaps, and after-class sessions.</p>
           </header>
           {events ? (
-            <EventStories events={events} />
+            <EventStories events={sortEventsByDateDesc(events)} />
           ) : (
             <p className="subpage-empty is-paper" role="status">
               Events are temporarily unavailable. <Link href="/events">Try again</Link>

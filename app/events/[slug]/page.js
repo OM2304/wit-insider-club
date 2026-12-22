@@ -6,7 +6,7 @@ import SiteFooter from "../../../components/SiteFooter";
 import CopyLinkButton from "../../../components/CopyLinkButton";
 import { MediaPlayer } from "../../../components/Media";
 import { getEventById, listCollection } from "../../../lib/db";
-import { eventSlug, parseEventId } from "../../../lib/events";
+import { eventSlug, parseEventId, sortEventsByDateDesc } from "../../../lib/events";
 import { webUrl } from "../../../lib/media";
 
 export async function generateMetadata({ params }) {
@@ -77,9 +77,10 @@ export default async function EventDetailPage({ params }) {
 
   if (!event) notFound();
 
-  const currentIndex = allEvents.findIndex((item) => item.id === event.id);
-  const newerEvent = currentIndex > 0 ? allEvents[currentIndex - 1] : null;
-  const olderEvent = currentIndex >= 0 && currentIndex < allEvents.length - 1 ? allEvents[currentIndex + 1] : null;
+  const orderedEvents = sortEventsByDateDesc(allEvents);
+  const currentIndex = orderedEvents.findIndex((item) => item.id === event.id);
+  const newerEvent = currentIndex > 0 ? orderedEvents[currentIndex - 1] : null;
+  const olderEvent = currentIndex >= 0 && currentIndex < orderedEvents.length - 1 ? orderedEvents[currentIndex + 1] : null;
 
   return (
     <>

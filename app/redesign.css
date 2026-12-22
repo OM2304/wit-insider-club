@@ -329,7 +329,7 @@
   border-bottom: 1px solid var(--wit-line);
 }
 .subpage-head.is-paper { border-bottom-color: var(--wit-paper-line); }
-.subpage-head.is-crimson { border-bottom-color: rgb(5 5 5 / 32%); }
+.subpage-head.is-crimson { border-bottom-color: rgb(247 245 240 / 35%); }
 .subpage-eyebrow {
   margin-bottom: 0.65rem;
   font-family: var(--font-mono);
@@ -361,14 +361,14 @@
   color: var(--wit-muted);
 }
 .subpage-head.is-paper .subpage-lead { color: var(--wit-paper-muted); }
-.subpage-head.is-crimson .subpage-lead { color: rgb(5 5 5 / 85%); }
+.subpage-head.is-crimson .subpage-lead { color: #ffffff; }
 
 .subpage-empty {
   padding-block: 2rem;
   color: var(--wit-muted);
 }
 .subpage-empty.is-paper { color: var(--wit-paper-muted); }
-.subpage-empty.is-crimson { color: rgb(5 5 5 / 88%); }
+.subpage-empty.is-crimson { color: #ffffff; }
 .subpage-empty :is(a, button) {
   margin-left: 0.35rem;
   text-decoration: underline;
@@ -678,7 +678,10 @@
   color: var(--wit-paper-muted);
 }
 .event-detail-media {
-  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  width: 100%;
+  max-width: min(56rem, calc(54dvh * 16 / 9));
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  margin-inline: 0;
 }
 .video-player {
   display: block;
@@ -688,25 +691,30 @@
   background-color: var(--wit-ink, #050505);
 }
 .event-detail-media .video-player {
-  max-height: 70dvh;
-  border: 1px solid var(--wit-paper-line);
-  background-color: var(--wit-ink, #050505);
-}
-.viewer-image.event-detail-image img {
   display: block;
   width: 100%;
-  max-height: 70dvh;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 54dvh;
+  object-fit: cover;
+  background-color: var(--wit-ink);
+  border: 1px solid var(--wit-paper-line);
+}
+.event-detail-media .event-detail-image img {
+  display: block;
+  width: 100%;
+  max-height: 54dvh;
   object-fit: cover;
   filter: none;
   border: 1px solid var(--wit-paper-line);
-  background-color: var(--wit-ink);
+  background: var(--wit-paper);
 }
 .event-detail-body {
   margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
   max-width: 65ch;
   font-size: clamp(1.02rem, 1.25vw, 1.12rem);
   line-height: 1.75;
-  color: rgb(5 5 5 / 86%);
+  color: rgb(5 5 5 / 88%);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1093,7 +1101,7 @@
   transition: transform 150ms ease;
 }
 .collab-row:hover .collab-arrow { transform: translate(2px, -2px); }
-.collab-action-row { margin-top: 2.25rem; }
+.collab-action-row { margin-top: 1.5rem; }
 .collab-cta-btn {
   display: inline-flex;
   align-items: center;
@@ -1112,9 +1120,9 @@
 }
 .collab-cta-btn:hover { opacity: 0.88; }
 .collab-formats {
-  margin-top: clamp(3.5rem, 6.5vw, 5.25rem);
-  padding-top: clamp(2rem, 3.8vw, 2.75rem);
-  border-top: 1px solid rgb(5 5 5 / 26%);
+  margin-top: clamp(2rem, 3.8vw, 2.75rem);
+  padding-top: clamp(1.35rem, 2.5vw, 1.85rem);
+  border-top: 1px solid rgb(247 245 240 / 35%);
 }
 .collab-formats h2 {
   font-family: var(--font-serif);
@@ -1123,18 +1131,18 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--wit-ink);
-  margin-bottom: clamp(1.25rem, 2.4vw, 1.85rem);
+  margin-bottom: clamp(0.9rem, 1.6vw, 1.2rem);
 }
 .collab-format-list {
-  border-top: 1px solid rgb(5 5 5 / 26%);
+  border-top: 1px solid rgb(247 245 240 / 35%);
 }
 .collab-format-list li {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: baseline;
-  gap: 0.5rem 2.5rem;
-  padding-block: clamp(1.1rem, 2vw, 1.45rem);
-  border-bottom: 1px solid rgb(5 5 5 / 26%);
+  gap: 0.45rem 2.5rem;
+  padding-block: clamp(0.85rem, 1.4vw, 1.05rem);
+  border-bottom: 1px solid rgb(247 245 240 / 35%);
 }
 .collab-format-list h3 {
   font-size: clamp(1.12rem, 1.6vw, 1.35rem);
@@ -1145,27 +1153,81 @@
 .collab-format-list p {
   font-size: 0.98rem;
   line-height: 1.55;
-  color: rgb(5 5 5 / 86%);
+  color: #ffffff;
   max-width: 56ch;
 }
 .collab-note {
-  margin-top: 1.5rem;
+  margin-top: 1.15rem;
   max-width: 60ch;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgb(5 5 5 / 88%);
+  color: #ffffff;
 }
 .collab-note a {
-  color: var(--wit-ink);
+  color: #ffffff;
   font-weight: 700;
-  border-bottom: 1.5px solid var(--wit-ink);
+  border-bottom: 1.5px solid #ffffff;
   text-decoration: none;
   text-decoration-line: none;
 }
 .collab-note a:hover,
 .collab-note a:focus-visible {
+  color: var(--wit-ink);
+  border-bottom-color: var(--wit-ink);
+}
+
+/* Admin Login Shell & Header (`/admin/login`) */
+.login-shell {
+  min-height: 100svh;
+  background: var(--wit-ink);
   color: var(--wit-paper);
-  border-bottom-color: var(--wit-paper);
+}
+.login-shell .login-page {
+  min-height: 0;
+}
+.login-nav {
+  width: 100%;
+  background: rgb(5 5 5 / 94%);
+  border-bottom: 1px solid var(--wit-line);
+  color: var(--wit-paper);
+}
+.login-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  max-width: calc(92rem + var(--wit-gutter) * 2);
+  margin-inline: auto;
+  padding: 0.9rem var(--wit-gutter);
+}
+.login-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.25rem;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(247 245 240 / 82%);
+  text-decoration: none;
+  text-decoration-line: none;
+  white-space: nowrap;
+  transition: color 140ms, border-color 140ms;
+}
+.login-back-link:hover,
+.login-back-link:focus-visible {
+  color: var(--wit-paper);
+  border-bottom-color: var(--wit-crimson);
+  text-decoration: none;
+  text-decoration-line: none;
+}
+.login-back-link:focus-visible {
+  outline: 2px solid var(--wit-crimson);
+  outline-offset: 4px;
 }
 
 /* Responsive Breakpoints */
@@ -1196,6 +1258,13 @@
   .event-pager-link.is-next {
     text-align: left;
     align-items: flex-start;
+  }
+  .event-detail-media {
+    max-width: 100%;
+  }
+  .event-detail-media .video-player,
+  .event-detail-media .event-detail-image img {
+    max-height: none;
   }
   .nav-toggle { display: inline-flex; }
   .nav-links {
