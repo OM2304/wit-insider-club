@@ -36,8 +36,10 @@ async function handle(request, context) {
     } else {
       throw new InputError("This action is unavailable for this collection.", 405);
     }
-    revalidatePath("/");
-    revalidatePath("/archive");
+    for (const path of ["/", "/archive", "/events", "/members", "/reviews", "/collab"]) {
+      revalidatePath(path);
+    }
+    revalidatePath("/events/[slug]", "page");
     return Response.json(result, { status: request.method === "POST" ? 201 : 200 });
   } catch (error) {
     return errorResponse(error);

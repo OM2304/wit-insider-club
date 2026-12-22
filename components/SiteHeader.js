@@ -3,59 +3,103 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-export default function SiteHeader({ variant = "home" }) {
-  const isArchive = variant === "archive";
-  const [visible, setVisible] = useState(isArchive);
+const NAV_ITEMS = [
+  { key: "archive", label: "Archive", href: "/archive" },
+  { key: "events", label: "Events", href: "/events" },
+  { key: "members", label: "Members", href: "/members" },
+  { key: "reviews", label: "Reviews", href: "/reviews" },
+  { key: "collab", label: "Collab", href: "/collab" },
+];
+
+export default function SiteHeader({ variant = "page", active = "" }) {
+  const isHome = variant === "home";
+  const [visible, setVisible] = useState(!isHome);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (isArchive) return;
+    if (!isHome) return;
+    let rafId = 0;
 
     function updateVisibility() {
       const hero = document.querySelector(".hero");
-      if (!hero) {
-        setVisible(window.scrollY > 120);
-        return;
-      }
-      const rect = hero.getBoundingClientRect();
-      setVisible(rect.bottom <= 64);
+      const shouldShow = hero ? hero.getBoundingClientRect().bottom <= 64 : window.scrollY > 120;
+      setVisible(shouldShow);
+      if (!shouldShow) setMenuOpen(false);
     }
 
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
-    };
-  }, [isArchive]);
+    function onScroll() {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateVisibility);
+    }
 
-  function scrollTop(event) {
-    if (isArchive) return;
+    rafId = requestAnimationFrame(updateVisibility);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKey(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  function handleBrandClick(event) {
+    setMenuOpen(false);
+    if (!isHome) return;
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
     <header
-      className={`site-header${isArchive ? " is-archive" : ""}${visible ? " is-visible" : ""}`}
+      className={`nav-bar${!isHome ? " is-solid" : ""}${visible ? " is-visible" : ""}`}
       aria-hidden={!visible}
       inert={!visible ? true : undefined}
     >
-      <div className="site-header-inner">
-        <Link href="/" className="site-header-brand" onClick={scrollTop}>
+      <div className="nav-inner">
+        <Link href="/" className="nav-brand" onClick={handleBrandClick}>
           WIT Insider <span>Club</span>
         </Link>
-        <nav className="site-header-nav" aria-label="Primary navigation">
-          {isArchive ? (
-            <Link href="/" className="site-header-back">
-              <span aria-hidden="true">←</span> Back to Home
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav-links"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? "Close ×" : "Menu"}
+        </button>
+
+        <nav
+          id="site-nav-links"
+          className={`nav-links${menuOpen ? " is-open" : ""}`}
+          aria-label="Primary navigation"
+        >
+          {!isHome && (
+            <Link href="/" className="nav-home" onClick={() => setMenuOpen(false)}>
+              <span aria-hidden="true">←</span> Home
             </Link>
-          ) : (
-            <Link href="/archive" prefetch={false}>Archive</Link>
           )}
-          <Link href="/#events">Events</Link>
-          <Link href="/#members">Members</Link>
-          <Link href="/#reviews">Reviews</Link>
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              aria-current={active === item.key ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

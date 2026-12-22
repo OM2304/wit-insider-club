@@ -55,12 +55,18 @@
 }
 .site-header-nav a {
   padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  text-decoration-line: none;
   white-space: nowrap;
 }
-.site-header-nav a:hover {
+.site-header-nav a:hover,
+.site-header-nav a:focus-visible,
+.site-header-nav a[aria-current="page"] {
   color: var(--color-crimson);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
+  border-bottom-color: var(--color-crimson);
+  text-decoration: none;
+  text-decoration-line: none;
 }
 .site-header-back { color: var(--color-paper); }
 
@@ -113,10 +119,21 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.site-footer-links a:hover {
-  color: var(--color-crimson);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
+.site-footer-links a {
+  padding-block: 0.15rem;
+  border-bottom: 2px solid transparent;
+  color: var(--color-paper);
+  text-decoration: none;
+  text-decoration-line: none;
+  transition: color 140ms, border-color 140ms;
+}
+.site-footer-links a:hover,
+.site-footer-links a:focus-visible,
+.site-footer-links a[aria-current="page"] {
+  color: var(--color-paper);
+  border-bottom-color: var(--color-crimson);
+  text-decoration: none;
+  text-decoration-line: none;
 }
 
 /* Shared Broadsheet & Admin Containers */
@@ -857,7 +874,7 @@
   max-height: 58dvh;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: var(--color-ink);
+  background-color: var(--wit-ink, #050505);
   border: 1px solid rgb(247 245 240 / 16%);
 }
 .viewer-prose,
@@ -929,7 +946,7 @@
 }
 .dispatch-thumb img,
 .event-modal-media img {
-  filter: grayscale(1) contrast(1.1);
+  filter: none;
 }
 .dispatch-stub {
   width: 1px;

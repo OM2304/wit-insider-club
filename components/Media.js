@@ -69,10 +69,10 @@ export function AudioDeck({ src, title }) {
           disabled={error}
           aria-label={playing ? `Pause ${title}` : `Play ${title}`}
         >
-          {playing ? "PAUSE ❚❚" : "PLAY ▶"}
+          {playing ? "Pause ❚❚" : "Play ▶"}
         </button>
         <div className="audio-deck-meta">
-          <span className="audio-deck-tag">REEL // WAV-AUDIO</span>
+          <span className="audio-deck-tag">Audio track</span>
           <span className="audio-deck-time" aria-live="off">
             {formatTime(currentTime)} / {formatTime(duration)}
           </span>
@@ -109,9 +109,26 @@ export function MediaPlayer({ type, src, title, poster, className = "" }) {
   if (type === "audio") return <AudioDeck key={url} src={url} title={title} />;
   const embed = videoEmbed(url);
   const posterUrl = poster ? webUrl(poster, true) : "";
-  return embed
-    ? <iframe className="video-player aspect-video w-full" src={embed} title={title} allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-    : <video className="video-player aspect-video w-full object-cover" src={url} poster={posterUrl || undefined} controls playsInline preload="metadata" aria-label={title} />;
+  return embed ? (
+    <iframe
+      className="video-player"
+      src={embed}
+      title={title}
+      allow="fullscreen; picture-in-picture"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  ) : (
+    <video
+      className="video-player"
+      src={url}
+      poster={posterUrl || undefined}
+      controls
+      playsInline
+      preload="metadata"
+      aria-label={title}
+    />
+  );
 }
 
 export function PreviewDialog({ title, children, onClose, variant = "modal" }) {

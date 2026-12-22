@@ -4,6 +4,7 @@ import "@fontsource/dm-serif-text/latin-400-italic.css";
 import "@fontsource/space-mono/latin-700.css";
 import "./globals.css";
 import "./club.css";
+import "./redesign.css";
 
 const display = localFont({
   src: "./fonts/insider-display.woff",

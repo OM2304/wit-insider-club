@@ -8,7 +8,6 @@ const TITLE = "iNSiDER";
 const FACES = ["block", "serif", "mono"];
 const REST = { at: 6500, beat: "rest" };
 
-// Scramble with glyphs from the display font, settling one letter every two ticks.
 function scrambledTitle(tick) {
   const alphabet = "DNSiRE";
   return Array.from(TITLE, (letter, index) => (
@@ -45,38 +44,13 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    const hash = window.location.hash;
     let seen = false;
     try {
       seen = window.sessionStorage.getItem("wit_intro_seen") === "1";
     } catch {}
-    if (!hash && !seen) return;
-
+    if (!window.location.hash && !seen) return;
     window.clearTimeout(cueTimer.current);
     cueTimer.current = window.setTimeout(finish, 0);
-
-    if (!hash) return;
-    const id = decodeURIComponent(hash.slice(1));
-    if (!id) return;
-
-    const scrollToTarget = () => {
-      const target = document.getElementById(id);
-      if (!target) return false;
-      target.scrollIntoView({ behavior: "auto", block: "start" });
-      return true;
-    };
-
-    if (scrollToTarget()) return;
-
-    const observer = new MutationObserver(() => {
-      if (scrollToTarget()) observer.disconnect();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-    const fallbackTimer = window.setTimeout(() => observer.disconnect(), 2500);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(fallbackTimer);
-    };
   }, [finish]);
 
   useEffect(() => {
@@ -88,7 +62,6 @@ export default function Hero() {
     const start = performance.now();
     let index = 0;
 
-    // Use one clock so a delayed frame resumes at its current beat.
     function tick() {
       const elapsed = performance.now() - start;
       while (index + 1 < CUES.length && CUES[index + 1].at <= elapsed) index++;
@@ -141,14 +114,16 @@ export default function Hero() {
       data-beat={cue.beat}
     >
       <RippleGrid surfaceRef={heroRef} beat={cue.beat} />
+      <div className="hero-top-scrim" aria-hidden="true" />
       <div className="poster-controls absolute inset-0">
         <div className="poster-top flex items-start justify-between gap-4" inert={playing}>
           <p className="tagline">SHOW YOUR SIDE <br />BEYOND THE ID CARD</p>
           <nav className="hero-nav" aria-label="Club sections">
-            <Link href="/archive" prefetch={false}>Archive</Link>
-            <a href="#events">Events</a>
-            <a href="#members">Members</a>
-            <a href="#reviews">Reviews</a>
+            <Link href="/archive">Archive</Link>
+            <Link href="/events">Events</Link>
+            <Link href="/members">Members</Link>
+            <Link href="/reviews">Reviews</Link>
+            <Link href="/collab">Collab</Link>
           </nav>
           <a
             className="handle-link"
@@ -165,7 +140,6 @@ export default function Hero() {
             className="wordmark-top"
             disabled={playing}
             aria-label="WiT, change typeface"
-            title="Change typeface"
             onPointerEnter={startHover}
             onPointerLeave={stopHover}
             onPointerCancel={stopHover}
@@ -191,7 +165,7 @@ export default function Hero() {
         </h1>
         <div className="poster-bottom flex items-center justify-between gap-4">
           <a className="explore-button" href="#intro" inert={playing}>
-            Explore Club <span aria-hidden="true" className="down-arrow">↓</span>
+            About us <span aria-hidden="true" className="down-arrow">↓</span>
           </a>
           <button type="button" className={playing ? "skip-button" : "replay-button"} onClick={playing ? finish : replay}>
             <span className={playing ? "skip-symbol" : "play-symbol"} aria-hidden="true" />

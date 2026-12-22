@@ -16,12 +16,13 @@ export default function SiteFooter() {
             @wit_insider_club <span aria-hidden="true" className="out-arrow">↗</span>
           </a>
         </div>
-        <nav className="site-footer-links" aria-label="Footer navigation">
+        <nav className="footer-links" aria-label="Footer navigation">
           <Link href="/">Home</Link>
           <Link href="/archive">Archive</Link>
-          <Link href="/#events">Events</Link>
-          <Link href="/#members">Members</Link>
-          <Link href="/#reviews">Reviews</Link>
+          <Link href="/events">Events</Link>
+          <Link href="/members">Members</Link>
+          <Link href="/reviews">Reviews</Link>
+          <Link href="/collab">Collab</Link>
           <Link href="/admin/login">Admin</Link>
         </nav>
       </div>
